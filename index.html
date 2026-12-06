@@ -1,0 +1,754 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>My Moments</title>
+<meta name="description" content="Every thought deserves a place.">
+<meta name="theme-color" content="#F5F0FB">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="My Moments">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<script>
+window.__ICONS={i32:'icons/favicon-32.png',i180:'icons/apple-touch-icon.png',i192:'icons/icon-192.png',i512:'icons/icon-512.png'};
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(e){console.warn('SW registration failed',e);});
+  });
+}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#F5F0FB;--card:#FFFFFF;--ink:#2B2040;--mut:#6B5C85;--soft:#EFE7FB;--tint:#E6DCF8;--line:#E4D9F3;--nav:#FFFFFF;--sh:rgba(60,30,110,.10);--ok:#2F7D5B;--late:#B3261E;--acc:#6D3FC8;--ink2:#5B2FB0;color-scheme:light}
+:root[data-theme=dark]{--bg:#17102B;--card:#241A3F;--ink:#F1EBFF;--mut:#B9A9DC;--soft:#33264F;--tint:#3A2A63;--line:#33264F;--nav:#1F1636;--sh:rgba(0,0,0,.35);--ok:#6FD3A4;--late:#FF9A8B;color-scheme:dark}
+@supports (color:color-mix(in srgb,red,blue)){
+:root{--soft:color-mix(in srgb,var(--acc) 10%,var(--bg));--tint:color-mix(in srgb,var(--acc) 16%,var(--card))}
+:root[data-theme=dark]{--soft:color-mix(in srgb,var(--acc) 22%,var(--bg));--tint:color-mix(in srgb,var(--acc) 30%,var(--card))}
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.4 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100dvh;-webkit-text-size-adjust:100%}
+body.ov{overflow:hidden}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+a{color:inherit}
+.sf{font-family:Fraunces,Georgia,serif}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.mut{color:var(--mut)}
+.wrap{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 22px) 20px calc(110px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:16px;min-height:100dvh}
+.view{display:none}
+.view.on{display:flex;flex-direction:column;gap:16px}
+.stack{display:flex;flex-direction:column;gap:10px}
+.h1{margin:0;font-size:28px;font-weight:600;line-height:1.15}
+.sub{margin:3px 0 0;font-size:13px;color:var(--mut);font-weight:500}
+.lab{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+.sec{display:flex;align-items:baseline;justify-content:space-between}
+.sec h2{margin:0;font:600 19px Fraunces,Georgia,serif}
+.sec span{font-size:12px;color:var(--mut);font-weight:500}
+.card{background:var(--card);border-radius:22px;padding:16px;box-shadow:0 4px 16px var(--sh)}
+.hint{margin:6px 0 0;font-size:13px;color:var(--mut);min-height:18px}
+.link{background:none;border:0;padding:10px 0;color:var(--ink2);font-weight:600;font-size:14px;display:inline-flex;align-items:center;gap:8px;min-height:44px}
+.link.danger{color:var(--late)}
+.ib{width:44px;height:44px;border-radius:50%;border:0;background:var(--soft);color:var(--ink);display:grid;place-items:center;flex:none}
+.ib.big{width:52px;height:52px}
+.ib.on{background:var(--acc);color:#fff}
+.ib.live{background:var(--acc);color:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(109,63,200,.5)}100%{box-shadow:0 0 0 14px rgba(109,63,200,0)}}
+.primary{background:var(--acc);color:#fff;border:0;border-radius:24px;height:48px;padding:0 26px;font-weight:600;font-size:15px}
+.soft{background:var(--soft);color:var(--ink2);border:0;border-radius:22px;height:44px;padding:0 18px;font-weight:600;font-size:14px}
+.seg{display:inline-flex;background:var(--soft);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;padding:0 14px;min-height:38px;border-radius:999px;font-weight:600;font-size:13px;color:var(--mut)}
+.seg button.on{background:var(--card);color:var(--ink2);box-shadow:0 1px 2px var(--sh)}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:0;height:40px;padding:0 14px;border-radius:999px;background:var(--card);color:var(--ink2);font-weight:600;font-size:13px;box-shadow:0 1px 2px var(--sh)}
+.chip.on{background:var(--acc);color:#fff}
+.hscroll{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 6px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.hscroll .chip{flex:none}
+input[type=text],input[type=datetime-local],select,textarea{width:100%;border:0;outline:0;background:transparent;padding:0}
+.field{background:var(--card);border-radius:14px;padding:12px 14px;box-shadow:0 1px 3px var(--sh);border:0}
+input:focus-visible,textarea:focus-visible,select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--acc);outline-offset:2px;border-radius:12px}
+textarea{resize:none;line-height:1.55}
+.ttl{font:500 24px/1.25 Fraunces,Georgia,serif}
+.cap input{font:500 19px Fraunces,Georgia,serif}
+.caprow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.when{font-size:12px;font-weight:600;color:var(--ink2);flex:1;min-width:80px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border-radius:16px;padding:0 14px;min-height:52px;box-shadow:0 1px 3px var(--sh);cursor:pointer}
+.rt{font-size:15px;font-weight:500;flex:1;min-width:0;overflow-wrap:anywhere;padding:8px 0}
+.strike{text-decoration:line-through;color:var(--mut)}
+.tm{font-size:12px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.tm.late{color:var(--late)}
+.tm.okc{color:var(--ok)}
+.tk{width:44px;height:44px;margin-left:-10px;margin-right:-6px;border:0;background:none;display:grid;place-items:center;flex:none}
+.tk i{width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mut);display:grid;place-items:center;color:#fff}
+.tk i.dn{background:var(--ok);border-color:var(--ok)}
+.nt{border-radius:18px;padding:13px 14px;display:flex;flex-direction:column;gap:6px;background:var(--card);box-shadow:0 1px 3px var(--sh);cursor:pointer;min-height:92px}
+.nt.pin{background:var(--tint)}
+.nt .nth{display:flex;justify-content:space-between;align-items:center;color:var(--ink2)}
+.nt i{font-style:normal;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.nt b{font:500 16px/1.3 Fraunces,Georgia,serif;overflow-wrap:anywhere}
+.nt .mut{font-size:12px}
+.ngrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.empty{background:var(--card);border-radius:18px;padding:22px 18px;text-align:center;color:var(--mut);display:flex;flex-direction:column;gap:6px;font-size:14px}
+.empty b{font:500 18px Fraunces,Georgia,serif;color:var(--ink)}
+.memo{background:var(--tint);border-radius:18px;padding:13px 15px;display:flex;flex-direction:column;gap:3px;cursor:pointer;border:0;text-align:left;width:100%}
+.memo b{font:500 16px Fraunces,Georgia,serif}
+.memo span{font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
+.tag{font-size:12px;font-weight:600;color:var(--ink2);background:var(--tint);border-radius:999px;padding:6px 12px;white-space:nowrap}
+.row2{display:flex;gap:10px;align-items:center}
+.sortsel{appearance:none;-webkit-appearance:none;background:var(--card);border-radius:999px;height:40px;padding:0 14px;font-weight:600;font-size:13px;color:var(--ink2);width:auto;box-shadow:0 1px 2px var(--sh)}
+.searchbox{display:flex;align-items:center;gap:10px;background:var(--card);border-radius:23px;height:46px;padding:0 16px;color:var(--mut);box-shadow:0 1px 3px var(--sh)}
+.searchbox input{font-size:16px;color:var(--ink)}
+.grp{font-size:12px;font-weight:600;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-top:6px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);row-gap:2px}
+.cal .wd{text-align:center;font-size:11px;font-weight:600;color:var(--mut);padding-bottom:4px}
+.d{position:relative;height:44px;border:0;background:none;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:500;font-size:14px}
+.d.today{background:var(--acc);color:#fff;font-weight:600}
+.d.sel{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.dots{position:absolute;bottom:4px;display:flex;gap:3px;font-style:normal}
+.dots b{width:5px;height:5px;border-radius:50%;display:block}
+.dn{background:#B79AEA}.dr{background:var(--ink2)}.dc{background:var(--ok)}
+.d.today .dots b{background:#fff}
+.legend{display:flex;gap:14px;justify-content:center;padding-top:10px;font-size:11px;color:var(--mut);font-weight:500}
+.legend span{display:flex;align-items:center;gap:5px}
+.legend b{width:7px;height:7px;border-radius:50%;display:block}
+.calhead{display:flex;align-items:center;justify-content:space-between;padding-bottom:8px}
+.sw{display:flex;gap:14px;padding:4px}
+.sw button{width:34px;height:34px;border-radius:50%;border:0}
+.sw button.on{box-shadow:0 0 0 3px var(--card),0 0 0 5px var(--acc)}
+.setrow{display:flex;align-items:center;gap:12px}
+.setrow .ic{width:40px;height:40px;border-radius:12px;background:var(--soft);color:var(--ink2);display:grid;place-items:center;flex:none}
+.note-small{margin:0 6px;font-size:12px;line-height:1.5;color:var(--mut)}
+.sheet{position:fixed;inset:0;background:var(--bg);z-index:30;overflow:auto;display:none}
+.sheet.on{display:block;animation:up .18s ease-out}
+@keyframes up{from{transform:translateY(14px);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){.sheet.on{animation:none}.ib.live{animation:none}}
+.sheet .wrap{padding-bottom:20px}
+.sh-head{display:flex;align-items:center;gap:8px}
+.sh-head .saved{margin-left:auto;font-size:12px;font-weight:600;color:var(--ok)}
+.sh-foot{position:sticky;bottom:0;margin-top:auto;display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px));background:var(--bg)}
+.only-rem{display:none}
+[data-type=reminder] .only-rem{display:flex}
+#nav{position:fixed;left:0;right:0;bottom:0;background:var(--nav);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,1fr);padding:8px max(6px,calc((100vw - 520px)/2)) calc(8px + env(safe-area-inset-bottom,0px));z-index:20}
+body.ov #nav{display:none}
+#nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:48px;font-size:11px;font-weight:500;color:var(--mut);text-decoration:none}
+#nav a.on{color:var(--ink2);font-weight:600}
+#nav a.add span{width:54px;height:54px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;margin-top:-26px;box-shadow:0 6px 16px rgba(109,63,200,.4)}
+.dlg{position:fixed;inset:0;background:rgba(20,10,40,.55);z-index:60;display:grid;place-items:center;padding:24px}
+.dlg .box{background:var(--card);border-radius:22px;padding:20px;max-width:340px;width:100%;display:flex;flex-direction:column;gap:16px;box-shadow:0 12px 40px rgba(0,0,0,.35)}
+.dlg p{margin:0;font-size:16px;line-height:1.45}
+.dlg .btns{display:flex;gap:10px;justify-content:flex-end}
+.soft.dng{background:#B3261E;color:#fff}
+#toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(92px + env(safe-area-inset-bottom,0px));background:#2B2040;color:#fff;border:1px solid rgba(255,255,255,.18);padding:12px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;z-index:50;max-width:calc(100vw - 32px);display:flex;gap:14px;align-items:center;font-size:14px}
+#toast.on{opacity:1;pointer-events:auto;transform:translateX(-50%)}
+#toast button{background:none;border:0;color:#D8C6FF;font-weight:700;text-decoration:underline;min-height:32px}
+</style>
+</head>
+<body>
+<noscript>My Moments needs JavaScript to run.</noscript>
+<main class="wrap" id="main">
+  <section id="v-home" class="view" aria-label="Home"></section>
+  <section id="v-calendar" class="view" aria-label="Calendar"></section>
+  <section id="v-notes" class="view" aria-label="Notes"></section>
+  <section id="v-settings" class="view" aria-label="Settings"></section>
+</main>
+<nav id="nav" aria-label="Main navigation">
+  <a href="#home" data-r="home" id="n-home"></a>
+  <a href="#calendar" data-r="calendar" id="n-calendar"></a>
+  <a href="#add" class="add" aria-label="Add"><span id="n-add"></span></a>
+  <a href="#notes" data-r="notes" id="n-notes"></a>
+  <a href="#settings" data-r="settings" id="n-settings"></a>
+</nav>
+<div id="v-add" class="sheet" role="dialog" aria-label="Add"><div class="wrap" id="add-inner"></div></div>
+<div id="v-edit" class="sheet" role="dialog" aria-label="Edit"><div class="wrap" id="edit-inner"></div></div>
+<div id="v-deleted" class="sheet" role="dialog" aria-label="Recently deleted"><div class="wrap" id="del-inner"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(()=>{
+'use strict';
+const $=(s,r=document)=>r.querySelector(s);
+const $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const DAY=864e5;
+const state={items:[],settings:{},main:'home',routed:0,cap:{text:'',mode:'note',manual:false},add:null,addPrefill:null,calMonth:null,calSel:null,notes:{filter:'all',q:''},dbOk:false,deferred:null,editId:null,persisted:null};
+
+/* ---------- icons ---------- */
+const P={
+home:'<path d="M4 11l8-7 8 7v9H4z"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+plus:'<path d="M12 5v14M5 12h14"/>',
+notes:'<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h3"/>',
+gear:'<circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/>',
+mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+check:'<path d="M5 12l5 5 9-10"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+back:'<path d="M15 5l-7 7 7 7"/>',
+next:'<path d="M9 5l7 7-7 7"/>',
+close:'<path d="M6 6l12 12M18 6L6 18"/>',
+pin:'<path d="M12 17v5M8 3h8l-1 7 3 3H6l3-3z"/>',
+archive:'<rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10h14V9M10 13h4"/>',
+trash:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>',
+install:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
+bell:'<path d="M6 17h12l-1.5-2V10a4.5 4.5 0 0 0-9 0v5zM10 20a2 2 0 0 0 4 0"/>',
+lock:'<rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/>'
+};
+const ic=(n,s=22,w=1.8,fill)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${P[n]}</svg>`;
+
+/* ---------- helpers ---------- */
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const p2=n=>String(n).padStart(2,'0');
+const sod=t=>{const d=new Date(t);d.setHours(0,0,0,0);return d.getTime();};
+const key=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate());};
+const keyToTs=k=>{const [y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d).getTime();};
+const tfmt=t=>new Date(t).toLocaleTimeString([], {hour:'numeric',minute:'2-digit'});
+const dfmt=(t,o)=>new Date(t).toLocaleDateString([], o||{day:'numeric',month:'short'});
+const toLocalInput=t=>{const d=new Date(t);return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate())+'T'+p2(d.getHours())+':'+p2(d.getMinutes());};
+function dayLabel(t){const diff=Math.round((sod(t)-sod(Date.now()))/DAY);if(diff===0)return 'Today';if(diff===1)return 'Tomorrow';if(diff===-1)return 'Yesterday';return dfmt(t,{weekday:'short',day:'numeric',month:'short'});}
+const whenLabel=t=>dayLabel(t)+' · '+tfmt(t);
+function relLabel(t){const d=Math.round((sod(Date.now())-sod(t))/DAY);if(d===0)return 'Today';if(d===1)return 'Yesterday';if(d>1&&d<31)return d+' days ago';if(d>=31&&d<365){const m=Math.round(d/30);return m+(m===1?' month ago':' months ago');}if(d>=365){const y=Math.round(d/365);return y+(y===1?' year ago':' years ago');}if(d===-1)return 'Tomorrow';return 'In '+(-d)+' days';}
+const live=()=>state.items.filter(i=>!i.deletedAt);
+const act=()=>live().filter(i=>!i.archived);
+const itemDate=i=>(i.type==='reminder'&&i.due)?i.due:i.createdAt;
+const newItem=o=>{const n=Date.now();return Object.assign({id:uid(),type:'note',title:'',body:'',category:'',pinned:false,archived:false,done:false,due:null,notified:false,createdAt:n,updatedAt:n,deletedAt:null},o);};
+const emptyHTML=(t,s)=>`<div class="empty"><b>${esc(t)}</b><span>${esc(s)}</span></div>`;
+const debounce=(fn,ms)=>{let t;return(...a)=>{clearTimeout(t);t=setTimeout(()=>fn(...a),ms);};};
+
+/* ---------- storage: IndexedDB on the phone ---------- */
+let db=null;
+function openDB(){return new Promise((res,rej)=>{if(!window.indexedDB)return rej(new Error('no idb'));const r=indexedDB.open('my-moments',1);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('items'))d.createObjectStore('items',{keyPath:'id'});if(!d.objectStoreNames.contains('settings'))d.createObjectStore('settings',{keyPath:'key'});};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);r.onblocked=()=>rej(new Error('blocked'));});}
+const idb=(store,mode,fn)=>new Promise((res,rej)=>{if(!db)return res(null);try{const t=db.transaction(store,mode);const rq=fn(t.objectStore(store));t.oncomplete=()=>res(rq&&rq.result);t.onerror=()=>rej(t.error);t.onabort=()=>rej(t.error);}catch(e){rej(e);}});
+const saveItem=it=>{const i=state.items.findIndex(x=>x.id===it.id);if(i>=0)state.items[i]=it;else state.items.push(it);return idb('items','readwrite',s=>s.put(it)).catch(()=>toast('Could not save on this device'));};
+const removeItem=id=>{state.items=state.items.filter(x=>x.id!==id);return idb('items','readwrite',s=>s.delete(id)).catch(()=>{});};
+const setSet=(k,v)=>{state.settings[k]=v;return idb('settings','readwrite',s=>s.put({key:k,value:v})).catch(()=>{});};
+async function load(){try{db=await openDB();const [its,sts]=await Promise.all([idb('items','readonly',s=>s.getAll()),idb('settings','readonly',s=>s.getAll())]);state.items=its||[];(sts||[]).forEach(r=>{state.settings[r.key]=r.value;});state.dbOk=true;}catch(e){db=null;state.dbOk=false;}}
+function purge(){const cut=Date.now()-30*DAY;state.items.filter(i=>i.deletedAt&&i.deletedAt<cut).forEach(i=>removeItem(i.id));}
+
+/* ---------- theme ---------- */
+const ACC=[{a:'#6D3FC8',l:'#5B2FB0',d:'#D2BEFF'},{a:'#8E3A9F',l:'#7A2A8B',d:'#EBB9F5'},{a:'#4B44B8',l:'#3B35A0',d:'#CFCBFF'},{a:'#B04A8C',l:'#93346F',d:'#FFC3E8'}];
+function applyTheme(){
+  const pref=state.settings.theme||'system';
+  const dark=pref==='dark'||(pref==='system'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);
+  const root=document.documentElement;
+  root.dataset.theme=dark?'dark':'light';
+  const c=ACC[state.settings.accent]||ACC[0];
+  root.style.setProperty('--acc',c.a);
+  root.style.setProperty('--ink2',dark?c.d:c.l);
+  const m=$('meta[name=theme-color]');if(m)m.setAttribute('content',dark?'#17102B':'#F5F0FB');
+}
+if(window.matchMedia)matchMedia('(prefers-color-scheme: dark)').addEventListener&&matchMedia('(prefers-color-scheme: dark)').addEventListener('change',applyTheme);
+
+/* ---------- in-app confirm ---------- */
+function askConfirm(msg,okLabel,fn){
+  const d=document.createElement('div');d.className='dlg';d.setAttribute('role','alertdialog');
+  d.innerHTML=`<div class="box"><p>${esc(msg)}</p><div class="btns"><button class="soft" data-d="no">Cancel</button><button class="soft dng" data-d="yes">${esc(okLabel)}</button></div></div>`;
+  d.addEventListener('click',e=>{const b=e.target.closest('[data-d]');if(e.target===d||(b&&b.dataset.d==='no'))d.remove();else if(b){d.remove();fn();}});
+  document.body.appendChild(d);const n=d.querySelector('[data-d=no]');if(n)n.focus();
+}
+
+/* ---------- toast ---------- */
+let toastT;
+function toast(msg,action){
+  const t=$('#toast');
+  t.innerHTML=`<span>${esc(msg)}</span>${action?`<button id="toast-act">${esc(action.label)}</button>`:''}`;
+  t.classList.add('on');clearTimeout(toastT);
+  toastT=setTimeout(()=>t.classList.remove('on'),action?5000:2600);
+  if(action)$('#toast-act').onclick=()=>{t.classList.remove('on');action.fn();};
+}
+
+/* ---------- smart time detection ---------- */
+function parseWhen(text){
+  const t=(text||'').toLowerCase();const now=new Date();
+  const rel=t.match(/\bin\s+(\d{1,3})\s*(min|mins|minute|minutes|hr|hrs|hour|hours)\b/);
+  if(rel){const n=+rel[1];const ms=/^h/.test(rel[2])?n*36e5:n*6e4;const d=new Date(now.getTime()+ms);d.setSeconds(0,0);return d.getTime();}
+  let day=null,explicit=false;
+  if(/\btomorrow\b/.test(t)){day=new Date(now);day.setDate(day.getDate()+1);explicit=true;}
+  else if(/\bnext week\b/.test(t)){day=new Date(now);day.setDate(day.getDate()+7);explicit=true;}
+  else if(/\b(today|tonight|this (morning|afternoon|evening))\b/.test(t)){day=new Date(now);explicit=true;}
+  let h=null,m=0;
+  const tm=t.match(/\b(?:at\s*)?(\d{1,2})(?::(\d{2}))?\s*(am|pm)\b/);
+  if(tm){h=(+tm[1])%12;if(tm[3]==='pm')h+=12;m=+(tm[2]||0);}
+  else if(/\btonight\b/.test(t))h=19;
+  else if(/\bevening\b/.test(t))h=18;
+  else if(/\bafternoon\b/.test(t))h=15;
+  else if(/\bmorning\b/.test(t))h=9;
+  else if(/\bnight\b/.test(t))h=20;
+  if(day===null&&h===null)return null;
+  if(day===null)day=new Date(now);
+  if(h===null)h=9;
+  day.setHours(h,m,0,0);
+  if(!explicit&&day<now)day.setDate(day.getDate()+1);
+  return day.getTime();
+}
+function quickTime(v){
+  const n=new Date();let d=new Date(n);
+  const round=x=>{x.setMinutes(Math.ceil(x.getMinutes()/5)*5,0,0);return x;};
+  if(v==='later')d=round(new Date(n.getTime()+3*36e5));
+  else if(v==='tonight'){d.setHours(19,0,0,0);if(d<=n)d=round(new Date(n.getTime()+36e5));}
+  else if(v==='tomorrow'){d.setDate(d.getDate()+1);d.setHours(9,0,0,0);}
+  else{d.setDate(d.getDate()+7);d.setHours(9,0,0,0);}
+  return d.getTime();
+}
+
+/* ---------- reusable HTML ---------- */
+function remRow(it){
+  const over=!it.done&&it.due&&sod(it.due)<sod(Date.now());
+  const right=it.done?'Done':(it.due?(over?dayLabel(it.due):tfmt(it.due)):'');
+  return `<div class="row" data-act="open" data-id="${it.id}"><button class="tk" data-act="toggle" data-id="${it.id}" aria-label="${it.done?'Mark as not done':'Mark as done'}"><i class="${it.done?'dn':''}">${it.done?ic('check',13,3.5):''}</i></button><span class="rt ${it.done?'strike':''}">${esc(it.title)}</span><span class="tm ${over?'late':''} ${it.done?'okc':''}">${esc(right)}</span></div>`;
+}
+function noteCard(it){
+  const when=sod(it.createdAt)===sod(Date.now())?'Today · '+tfmt(it.createdAt):dayLabel(it.createdAt);
+  return `<article class="nt ${it.pinned?'pin':''}" data-act="open" data-id="${it.id}" tabindex="0"><div class="nth"><i>${esc(it.category||'Note')}</i>${it.pinned?ic('pin',16,1.8,true):''}</div><b>${esc(it.title||'Untitled')}</b><span class="mut">${esc(when)}</span></article>`;
+}
+function onThisDay(){
+  const now=new Date(),today=sod(Date.now());
+  const ago=new Date(now);ago.setMonth(now.getMonth()-1);const ak=key(ago);
+  return live().filter(i=>{const dt=itemDate(i);if(dt>=today)return false;const d=new Date(dt);
+    return (d.getDate()===now.getDate()&&d.getMonth()===now.getMonth()&&d.getFullYear()<now.getFullYear())||key(dt)===ak;})[0]||null;
+}
+
+/* ---------- HOME ---------- */
+function renderHome(){
+  const now=Date.now(),t0=sod(now),t1=t0+DAY,a=act();
+  const rems=a.filter(i=>i.type==='reminder'&&i.due);
+  const today=rems.filter(i=>(i.due>=t0&&i.due<t1)||(i.due<t0&&!i.done)).sort((x,y)=>x.due-y.due);
+  const up=rems.filter(i=>i.due>=t1&&i.due<t1+7*DAY&&!i.done).sort((x,y)=>x.due-y.due);
+  const notes=a.filter(i=>i.type==='note');
+  const pinned=notes.filter(i=>i.pinned).sort((x,y)=>y.updatedAt-x.updatedAt);
+  const recent=notes.filter(i=>!i.pinned).sort((x,y)=>y.createdAt-x.createdAt);
+  const show=pinned.concat(recent).slice(0,4);
+  const memo=onThisDay();
+  const h=new Date().getHours(),name=(state.settings.name||'').trim();
+  const greet='Good '+(h<12?'morning':h<17?'afternoon':'evening')+(name?', '+name:'');
+  const left=today.filter(i=>!i.done).length;
+  $('#v-home').innerHTML=`
+  <div><p class="sub" style="margin:0">${esc(new Date().toLocaleDateString([], {weekday:'long',day:'numeric',month:'long'}))}</p><h1 class="h1 sf" style="margin-top:2px">${esc(greet)}</h1></div>
+  <div class="card cap stack" style="gap:11px">
+    <label class="sr" for="cap">Quick note</label>
+    <input id="cap" type="text" placeholder="What's on your mind?" value="${esc(state.cap.text)}" autocomplete="off" enterkeyhint="done">
+    <div class="caprow">
+      <span class="seg" id="capmode"><button data-act="capmode" data-v="note" class="${state.cap.mode==='note'?'on':''}">Note</button><button data-act="capmode" data-v="reminder" class="${state.cap.mode==='reminder'?'on':''}">Reminder</button></span>
+      <span class="when" id="capwhen"></span>
+      <button class="ib" data-act="mic" data-target="cap" aria-label="Voice input">${ic('mic',20)}</button>
+      <button class="ib on" data-act="capsave" aria-label="Save">${ic('check',20,2.2)}</button>
+    </div>
+  </div>
+  <div class="stack"><div class="sec"><h2>Today</h2><span>${left?left+' to do':'All clear'}</span></div>
+    ${today.length?today.map(remRow).join(''):emptyHTML('Nothing planned for today','Enjoy the calm, or add a reminder above.')}
+    ${rems.length?`<div class="row2" style="flex-wrap:wrap"><button class="soft" data-act="clrdone">Clear completed</button><button class="soft" data-act="clrall">Clear all</button></div>`:''}
+  </div>
+  ${memo?`<button class="memo" data-act="gocal" data-k="${key(itemDate(memo))}"><span>On this day · ${esc(relLabel(itemDate(memo)))}</span><b>${esc(memo.title)}</b></button>`:''}
+  <div class="stack"><div class="sec"><h2>Upcoming</h2><span>Next 7 days</span></div>
+    ${up.length?up.slice(0,4).map(remRow).join(''):emptyHTML('Nothing coming up','Reminders for the next week will show here.')}
+  </div>
+  <div class="stack"><div class="sec"><h2>Pinned &amp; recent</h2><span><a href="#notes" style="text-decoration:none">See all</a></span></div>
+    ${show.length?`<div class="ngrid">${show.map(noteCard).join('')}</div>`:emptyHTML('Your first note is one tap away','Type above and press the tick.')}
+  </div>`;
+  updateCap();
+}
+function updateCap(){
+  const c=state.cap,w=parseWhen(c.text);
+  if(w&&c.mode==='note'&&!c.manual){c.mode='reminder';}
+  $$('#capmode button').forEach(b=>b.classList.toggle('on',b.dataset.v===c.mode));
+  const el=$('#capwhen');if(!el)return;
+  el.textContent=c.mode==='reminder'?(w?whenLabel(w):'Tap ✓ to choose a time'):'';
+}
+function capSave(){
+  const c=state.cap,text=c.text.trim();
+  if(!text){const i=$('#cap');if(i)i.focus();return;}
+  if(c.mode==='note'){
+    saveItem(newItem({type:'note',title:text}));
+    state.cap={text:'',mode:'note',manual:false};toast('Note saved');refresh();
+  }else{
+    const w=parseWhen(text);
+    if(w){saveItem(newItem({type:'reminder',title:text,due:w}));state.cap={text:'',mode:'note',manual:false};toast('Reminder set for '+whenLabel(w));refresh();}
+    else{state.addPrefill={type:'reminder',typeManual:true,title:text};state.cap={text:'',mode:'note',manual:false};location.hash='#add';}
+  }
+}
+
+/* ---------- CALENDAR ---------- */
+function renderCal(){
+  if(!state.calMonth){const d=new Date();state.calMonth={y:d.getFullYear(),m:d.getMonth()};}
+  if(!state.calSel)state.calSel=key(Date.now());
+  const {y,m}=state.calMonth,todayK=key(Date.now());
+  const first=new Date(y,m,1),dim=new Date(y,m+1,0).getDate(),lead=first.getDay();
+  const map={};
+  live().forEach(i=>{const k=key(itemDate(i));const e=map[k]||(map[k]={n:0,r:0,c:0});if(i.type==='note')e.n++;else if(i.done)e.c++;else e.r++;});
+  let cells=['S','M','T','W','T','F','S'].map(w=>`<span class="wd">${w}</span>`).join('');
+  for(let i=0;i<lead;i++)cells+='<span></span>';
+  for(let d=1;d<=dim;d++){
+    const k=y+'-'+p2(m+1)+'-'+p2(d),e=map[k]||{n:0,r:0,c:0};
+    const cls='d'+(k===todayK?' today':'')+(k===state.calSel?' sel':'');
+    const total=e.n+e.r+e.c;
+    cells+=`<button class="${cls}" data-act="pickday" data-k="${k}" aria-label="${d} ${first.toLocaleDateString([], {month:'long'})}${total?', '+total+' item'+(total>1?'s':''):''}"><span>${d}</span><em class="dots">${e.n?'<b class="dn"></b>':''}${e.r?'<b class="dr"></b>':''}${e.c?'<b class="dc"></b>':''}</em></button>`;
+  }
+  const selTs=keyToTs(state.calSel),isToday=state.calSel===todayK,future=selTs>sod(Date.now());
+  const list=live().filter(i=>key(itemDate(i))===state.calSel).sort((a,b)=>itemDate(a)-itemDate(b));
+  const rows=list.map(i=>i.type==='reminder'?remRow(i):noteCard(i)).join('');
+  const addBtns=(isToday||future)?`<div class="row2" style="flex-wrap:wrap"><button class="soft" data-act="addfor" data-k="${state.calSel}" data-v="reminder">+ Reminder</button>${isToday?`<button class="soft" data-act="addfor" data-k="${state.calSel}" data-v="note">+ Note</button>`:''}</div>`:'';
+  $('#v-calendar').innerHTML=`
+  <div><h1 class="h1 sf">Calendar</h1><p class="sub">Your memories, day by day</p></div>
+  <div class="card" style="padding:14px 12px">
+    <div class="calhead"><button class="ib" data-act="calprev" aria-label="Previous month">${ic('back',18,2.2)}</button><button class="link sf" data-act="caltoday" style="font-size:19px;color:var(--ink);font-weight:600" aria-label="Jump to today">${esc(first.toLocaleDateString([], {month:'long',year:'numeric'}))}</button><button class="ib" data-act="calnext" aria-label="Next month">${ic('next',18,2.2)}</button></div>
+    <div class="cal">${cells}</div>
+    <div class="legend"><span><b style="background:#B79AEA"></b>Note</span><span><b style="background:var(--ink2)"></b>Reminder</span><span><b style="background:var(--ok)"></b>Completed</span></div>
+  </div>
+  <div class="stack"><div class="sec"><h2>${esc(dfmt(selTs,{weekday:'short',day:'numeric',month:'long'}))}</h2><span>${esc(relLabel(selTs))}</span></div>
+    ${rows||emptyHTML(future?'Nothing planned yet':(isToday?'A fresh page':'No moments saved'),future?'Add a reminder for this day.':(isToday?'Capture a thought or reminder for today.':'Nothing was saved on this day.'))}
+    ${addBtns}
+  </div>`;
+}
+
+/* ---------- NOTES ---------- */
+function groupLabel(ts){
+  const diff=Math.round((sod(Date.now())-sod(ts))/DAY);
+  if(diff<0)return 'Upcoming';if(diff===0)return 'Today';if(diff===1)return 'Yesterday';if(diff<7)return 'This week';
+  const d=new Date(ts),n=new Date();
+  return d.toLocaleDateString([], d.getFullYear()===n.getFullYear()?{month:'long'}:{month:'long',year:'numeric'});
+}
+function noteListHTML(){
+  const q=state.notes.q.trim().toLowerCase(),f=state.notes.filter,sort=state.settings.sort||'newest';
+  let items=live();
+  if(q)items=items.filter(i=>!i.archived&&(i.title+' '+i.body+' '+i.category).toLowerCase().includes(q));
+  else if(f==='archived')items=items.filter(i=>i.archived);
+  else if(f==='reminders')items=items.filter(i=>!i.archived&&i.type==='reminder');
+  else{items=items.filter(i=>!i.archived&&i.type==='note');if(f!=='all')items=items.filter(i=>i.category===f);}
+  if(!items.length){
+    if(q)return emptyHTML('No matches','Try a different word.');
+    if(f==='archived')return emptyHTML('Nothing archived','Archived items stay on their original date in the calendar.');
+    if(f==='reminders')return emptyHTML('No reminders yet','Tap + to set one.');
+    return emptyHTML('No notes yet','Tap + and write your first thought.');
+  }
+  const render=i=>i.type==='reminder'?remRow(i):noteCard(i);
+  if(f==='reminders'&&!q&&!items.some(i=>i.archived)){
+    const t0=sod(Date.now()),t1=t0+DAY;
+    const sec=(t,arr)=>arr.length?`<span class="grp">${t}</span>${arr.map(render).join('')}`:'';
+    const open=items.filter(i=>!i.done&&i.due);
+    return sec('Overdue',open.filter(i=>i.due<t0).sort((a,b)=>a.due-b.due))+sec('Today',open.filter(i=>i.due>=t0&&i.due<t1).sort((a,b)=>a.due-b.due))+sec('Upcoming',open.filter(i=>i.due>=t1).sort((a,b)=>a.due-b.due))+sec('Completed',items.filter(i=>i.done).sort((a,b)=>b.updatedAt-a.updatedAt));
+  }
+  const k=i=>sort==='edited'?i.updatedAt:itemDate(i);
+  const dir=sort==='oldest'?1:-1;
+  items.sort((a,b)=>((b.pinned?1:0)-(a.pinned?1:0))||dir*(k(a)-k(b)));
+  let html='',last='';
+  items.forEach(i=>{const g=i.pinned?'Pinned':groupLabel(k(i));if(g!==last){html+=`<span class="grp">${esc(g)}</span>`;last=g;}html+=render(i);});
+  return html;
+}
+function renderNotes(){
+  const cats=[...new Set(live().filter(i=>i.category&&i.type==='note').map(i=>i.category))].sort();
+  const f=state.notes.filter,sort=state.settings.sort||'newest';
+  const chip=(v,l)=>`<button class="chip ${f===v?'on':''}" data-act="nfilter" data-v="${esc(v)}">${esc(l)}</button>`;
+  $('#v-notes').innerHTML=`
+  <div class="sec"><h1 class="h1 sf">Notes</h1>
+    <select id="n-sort" class="sortsel" aria-label="Sort notes"><option value="newest" ${sort==='newest'?'selected':''}>Newest first</option><option value="oldest" ${sort==='oldest'?'selected':''}>Oldest first</option><option value="edited" ${sort==='edited'?'selected':''}>Recently edited</option></select></div>
+  <div class="searchbox">${ic('search',18)}<label class="sr" for="n-q">Search</label><input id="n-q" type="text" placeholder="Search your notes" value="${esc(state.notes.q)}" autocomplete="off"></div>
+  <div class="hscroll">${chip('all','All')}${chip('reminders','Reminders')}${cats.map(c=>chip(c,c)).join('')}${chip('archived','Archived')}</div>
+  <div class="stack" id="n-list">${noteListHTML()}</div>
+  ${f==='reminders'?`<div class="row2" style="flex-wrap:wrap"><button class="soft" data-act="clrdone">Clear completed</button><button class="soft" data-act="clrall">Clear all</button></div>`:''}
+  <button class="link" data-act="godel">${ic('trash',18)} Recently deleted · kept 30 days</button>`;
+}
+
+/* ---------- SETTINGS ---------- */
+function renderSettings(){
+  const s=state.settings,th=s.theme||'system',ac=s.accent||0;
+  const perm=('Notification' in window)?Notification.permission:'unsupported';
+  const standalone=(window.matchMedia&&matchMedia('(display-mode: standalone)').matches)||navigator.standalone;
+  const ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+  const st=(l,v)=>`<button data-act="theme" data-v="${v}" class="${th===v?'on':''}" style="flex:1">${l}</button>`;
+  const notif=perm==='granted'?'Reminder alerts are on':perm==='denied'?'Blocked in browser settings':perm==='unsupported'?'Not supported on this browser':'Get a nudge when a reminder is due';
+  let install='';
+  if(!standalone){
+    if(state.deferred)install=`<div class="card setrow"><span class="ic">${ic('install',20)}</span><span style="flex:1;font-size:14px"><b>Add to home screen</b><br><span class="mut">Opens faster and keeps your notes safe</span></span><button class="soft" data-act="install">Install</button></div>`;
+    else install=`<div class="card setrow"><span class="ic">${ic('install',20)}</span><span style="font-size:14px"><b>Add to home screen</b><br><span class="mut">${ios?'Tap the Share button, then “Add to Home Screen”.':'Open your browser menu and choose “Install app” or “Add to Home screen”.'}</span></span></div>`;
+  }
+  $('#v-settings').innerHTML=`
+  <h1 class="h1 sf">Settings</h1>
+  <div class="card stack"><label class="lab" for="s-name">Your name</label><input id="s-name" class="field sf" style="font-size:18px" type="text" value="${esc(s.name||'')}" placeholder="Add your name" autocomplete="given-name"></div>
+  <div class="card stack"><span class="lab">Theme</span><span class="seg" style="display:flex">${st('Light','light')}${st('Dark','dark')}${st('System','system')}</span>
+    <span class="lab">Accent colour</span><div class="sw">${ACC.map((c,i)=>`<button data-act="accent" data-v="${i}" class="${ac===i?'on':''}" style="background:${c.a}" aria-label="Accent ${i+1}"></button>`).join('')}</div></div>
+  <div class="card setrow"><span class="ic">${ic('bell',20)}</span><span style="flex:1;font-size:14px"><b>Reminder alerts</b><br><span class="mut">${esc(notif)}</span></span>${perm==='default'?'<button class="soft" data-act="notif">Turn on</button>':''}</div>
+  ${install}
+  <div class="card stack"><span class="lab">Install check</span><div id="inst-out" class="mut" style="font-size:13px;line-height:1.6">Tap the button to verify single-file PWA readiness.</div><button class="soft" data-act="instcheck">Run check</button></div>
+  <div class="card setrow"><span class="ic">${ic('lock',20)}</span><span style="font-size:14px"><b>Private on this phone</b><br><span class="mut">Notes are stored on this device only. No account, no cloud.${state.persisted===true?' Storage is protected.':''}</span></span></div>
+  <button class="link" data-act="godel">${ic('trash',18)} Recently deleted</button>
+  <p class="note-small">Reminders alert you while My Moments is open or running in the background. If your phone has fully closed the app, an alert may not ring on time. Overdue reminders always show up the next time you open it.</p>`;
+}
+
+/* ---------- ADD sheet ---------- */
+const defaultAdd=()=>({type:'note',title:'',body:'',category:'',due:null,typeManual:false,dueManual:false});
+const saveDraft=debounce(()=>{const a=state.add;if(a&&(a.title||a.body)){setSet('draft',a);const s=$('#a-saved');if(s)s.textContent='Draft saved';}},500);
+function catList(){return [...new Set(live().map(i=>i.category).filter(Boolean))].sort();}
+function openAdd(){
+  if(!state.add){
+    const d=state.settings.draft;
+    if(state.addPrefill){state.add=Object.assign(defaultAdd(),state.addPrefill);}
+    else if(d&&(d.title||d.body))state.add=Object.assign(defaultAdd(),d);
+    else state.add=defaultAdd();
+  }else if(state.addPrefill){Object.assign(state.add,state.addPrefill);}
+  state.addPrefill=null;
+  renderAdd();
+  setTimeout(()=>{const t=$('#a-title');if(t)t.focus();},80);
+}
+function renderAdd(){
+  const a=state.add;
+  $('#add-inner').innerHTML=`
+  <div class="sh-head"><button class="ib" data-act="close" aria-label="Close">${ic('close',18,2.2)}</button>
+    <span class="seg" id="a-seg"><button data-act="addtype" data-v="note" class="${a.type==='note'?'on':''}">Note</button><button data-act="addtype" data-v="reminder" class="${a.type==='reminder'?'on':''}">Reminder</button></span><span class="saved" id="a-saved"></span></div>
+  <div id="a-wrap" data-type="${a.type}" class="stack" style="gap:16px;flex:1">
+    <div class="card">
+      <label class="sr" for="a-title">Your thought</label>
+      <input id="a-title" class="ttl" type="text" placeholder="What do you want to remember?" value="${esc(a.title)}" autocomplete="off">
+      <p class="hint" id="a-hint"></p>
+      <label class="sr" for="a-body">Details</label>
+      <textarea id="a-body" rows="4" placeholder="Add details (optional)">${esc(a.body)}</textarea>
+    </div>
+    <div class="only-rem stack"><span class="lab">When?</span>
+      <div class="chips"><button class="chip" data-act="chip" data-v="later">Later today</button><button class="chip" data-act="chip" data-v="tonight">Tonight</button><button class="chip" data-act="chip" data-v="tomorrow">Tomorrow</button><button class="chip" data-act="chip" data-v="week">Next week</button></div>
+      <label class="sr" for="a-due">Pick date and time</label>
+      <input id="a-due" class="field" type="datetime-local" value="${a.due?toLocalInput(a.due):''}">
+      <p class="hint" id="a-when"></p></div>
+    <div class="stack" style="gap:6px"><label class="lab" for="a-cat">Category (optional)</label><input id="a-cat" class="field" type="text" list="cats" placeholder="Ideas, Shopping, Study…" value="${esc(a.category)}" autocomplete="off"><datalist id="cats">${catList().map(c=>`<option value="${esc(c)}">`).join('')}</datalist></div>
+  </div>
+  <div class="sh-foot"><button class="ib big" data-act="mic" data-target="a-title" aria-label="Voice input">${ic('mic',22)}</button><button class="primary" data-act="addsave">${a.type==='reminder'?'Set reminder':'Save note'}</button></div>`;
+  syncWhen();
+}
+function syncWhen(){
+  const a=state.add;if(!a)return;
+  const w=$('#a-when');if(w)w.textContent=a.due?'Reminder set for '+whenLabel(a.due):'';
+  const di=$('#a-due');if(di&&document.activeElement!==di)di.value=a.due?toLocalInput(a.due):'';
+}
+function setAddType(t){
+  const a=state.add;a.type=t;
+  const wrap=$('#a-wrap');if(wrap)wrap.dataset.type=t;
+  $$('#a-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===t));
+  const s=$('[data-act=addsave]');if(s)s.textContent=t==='reminder'?'Set reminder':'Save note';
+}
+function saveAdd(){
+  const a=state.add,title=a.title.trim(),body=a.body.trim();
+  if(!title&&!body){toast('Write something first');const t=$('#a-title');if(t)t.focus();return;}
+  if(a.type==='reminder'&&!a.due){toast('Choose when to remind you');return;}
+  const it=newItem({type:a.type,title:title||body.split('\n')[0].slice(0,60),body:body,category:a.category.trim(),due:a.type==='reminder'?a.due:null});
+  saveItem(it);state.add=null;setSet('draft',null);
+  closeSheet();
+  toast(a.type==='reminder'?'Reminder set for '+whenLabel(a.due):'Note saved');
+}
+
+/* ---------- EDIT sheet ---------- */
+let editTimer=null;
+function renderEdit(id){
+  const it=state.items.find(x=>x.id===id&&!x.deletedAt);
+  if(!it){location.replace('#'+state.main);return;}
+  state.editId=id;
+  $('#edit-inner').innerHTML=`
+  <div class="sh-head"><button class="ib" data-act="close" aria-label="Back">${ic('back',18,2.2)}</button><span class="saved" id="e-status">Autosaved</span>
+    <button class="ib ${it.pinned?'on':''}" data-act="epin" aria-label="Pin" aria-pressed="${it.pinned}">${ic('pin',20,1.8,it.pinned)}</button>
+    <button class="ib ${it.archived?'on':''}" data-act="earch" aria-label="${it.archived?'Unarchive':'Archive'}">${ic('archive',20)}</button>
+    <button class="ib" data-act="edel" aria-label="Delete">${ic('trash',20)}</button></div>
+  <div><label class="sr" for="e-title">Title</label><input id="e-title" class="ttl" type="text" placeholder="Title" value="${esc(it.title)}" autocomplete="off"><p class="hint" id="e-meta">${esc(metaText(it))}</p></div>
+  <div class="row2"><label class="sr" for="e-cat">Category</label><input id="e-cat" class="field" type="text" list="cats" placeholder="Category (optional)" value="${esc(it.category)}" autocomplete="off"><datalist id="cats">${catList().map(c=>`<option value="${esc(c)}">`).join('')}</datalist><span class="tag">${it.type==='reminder'?'Reminder':'Note'}</span></div>
+  ${it.type==='reminder'?`<div class="card stack"><label class="lab" for="e-due">Remind me</label><input id="e-due" class="field" type="datetime-local" value="${it.due?toLocalInput(it.due):''}"><button class="soft" data-act="edone">${it.done?'Mark as not done':'Mark as done'}</button></div>`:''}
+  <div class="card" style="flex:1"><label class="sr" for="e-body">Notes</label><textarea id="e-body" rows="9" placeholder="Write freely…" style="min-height:220px">${esc(it.body)}</textarea></div>
+  <div class="sh-foot"><button class="ib big" data-act="mic" data-target="e-body" data-append="1" aria-label="Voice input">${ic('mic',22)}</button></div>`;
+}
+const metaText=it=>'Created '+dfmt(it.createdAt,{day:'numeric',month:'short',year:'numeric'})+' · Edited '+dayLabel(it.updatedAt)+', '+tfmt(it.updatedAt);
+function commitEdit(){
+  editTimer=null;
+  const it=state.items.find(x=>x.id===state.editId);if(!it)return;
+  const g=id=>document.getElementById(id);
+  if(!g('e-title'))return;
+  it.title=g('e-title').value;it.body=g('e-body').value;it.category=g('e-cat').value.trim();
+  const di=g('e-due');
+  if(di&&di.value){const t=new Date(di.value).getTime();if(!isNaN(t)&&t!==it.due){it.due=t;it.notified=false;}}
+  it.updatedAt=Date.now();
+  saveItem(it);
+  const s=g('e-status');if(s)s.textContent='Autosaved just now';
+  const m=g('e-meta');if(m)m.textContent=metaText(it);
+}
+const scheduleEdit=()=>{const s=$('#e-status');if(s)s.textContent='Saving…';clearTimeout(editTimer);editTimer=setTimeout(commitEdit,350);};
+function flushEdit(){if(editTimer){clearTimeout(editTimer);commitEdit();}}
+
+/* ---------- DELETED sheet ---------- */
+function renderDeleted(){
+  const list=state.items.filter(i=>i.deletedAt).sort((a,b)=>b.deletedAt-a.deletedAt);
+  $('#del-inner').innerHTML=`
+  <div class="sh-head"><button class="ib" data-act="close" aria-label="Back">${ic('back',18,2.2)}</button>${list.length?'<button class="link" data-act="emptyall" style="margin-left:auto">Empty all</button>':''}</div>
+  <div><h1 class="h1 sf">Recently deleted</h1><p class="sub">Items stay here for 30 days, then are removed for good.</p></div>
+  <div class="stack">${list.length?list.map(i=>{const left=Math.max(0,30-Math.floor((Date.now()-i.deletedAt)/DAY));return `<div class="row" style="padding:10px 14px;cursor:default"><div style="flex:1;min-width:0"><div class="sf" style="font-size:16px;font-weight:500;overflow-wrap:anywhere">${esc(i.title||'Untitled')}</div><div class="mut" style="font-size:12px">Deletes in ${left} day${left===1?'':'s'}</div></div><button class="soft" data-act="restore" data-id="${i.id}" style="height:40px">Restore</button><button class="ib" data-act="purge" data-id="${i.id}" aria-label="Delete forever" style="background:none;color:var(--late)">${ic('trash',18)}</button></div>`;}).join(''):emptyHTML('Nothing here','Deleted items will wait here for 30 days.')}</div>`;
+}
+
+/* ---------- voice ---------- */
+let rec=null;
+function voice(id,btn,append){
+  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!SR){toast('Voice typing isn’t supported in this browser. Please type instead.');return;}
+  if(rec){rec.stop();return;}
+  const el=document.getElementById(id);if(!el)return;
+  const base=el.value;
+  const r=new SR();r.lang=navigator.language||'en-IN';r.interimResults=true;r.continuous=false;
+  rec=r;btn.classList.add('live');toast('Listening…');
+  r.onresult=ev=>{let txt='';for(const res of ev.results)txt+=res[0].transcript;el.value=(base?base+(append?'\n':' '):'')+txt.trim();el.dispatchEvent(new Event('input',{bubbles:true}));};
+  r.onerror=ev=>{const m={'not-allowed':'Microphone permission was blocked. Allow it in your browser settings, or type instead.','service-not-allowed':'Microphone permission was blocked. Allow it in your browser settings, or type instead.','no-speech':'I didn’t hear anything. Try again.','network':'Voice typing needs an internet connection on this browser.','audio-capture':'No microphone was found.'};toast(m[ev.error]||'Voice typing stopped. Please try again.');};
+  r.onend=()=>{rec=null;btn.classList.remove('live');};
+  try{r.start();}catch(e){rec=null;btn.classList.remove('live');}
+}
+
+function runInstallCheck(){
+  const out=$('#inst-out');if(!out)return;
+  const https=location.protocol==='https:'||location.hostname==='localhost';
+  const mf=!!$('link[rel=manifest]');
+  const icons=!!(window.__ICONS&&window.__ICONS.i192&&window.__ICONS.i512);
+  const rows=[
+    [https,'Secure address (https)','Must be served over https:// (e.g. GitHub Pages, not file://).'],
+    [mf,'PWA manifest attached','Manifest injection failed.'],
+    [icons,'Canvas PNG icons ready','Icon generation failed.']
+  ];
+  out.innerHTML=rows.map(r=>`<div>${r[0]?'✓':'✗'} ${esc(r[1])}${r[0]?'':'<br><span>→ '+esc(r[2])+'</span>'}</div>`).join('')+
+    (rows.every(r=>r[0])?'<div style="margin-top:6px"><b>Ready. Open browser menu → Install app (or Add to Home screen).</b></div>':'');
+}
+
+/* ---------- reminder alerts ---------- */
+function notify(it){
+  if(!('Notification' in window)||Notification.permission!=='granted')return;
+  const ico=(window.__ICONS&&window.__ICONS.i192)||'';
+  const opts={body:it.title,icon:ico,badge:ico,tag:it.id,data:{id:it.id}};
+  try{new Notification('My Moments',opts);}catch(e){}
+}
+function checkDue(){
+  const now=Date.now();let changed=false;
+  state.items.forEach(it=>{
+    if(it.type!=='reminder'||it.done||it.deletedAt||it.archived||it.notified||!it.due||it.due>now)return;
+    it.notified=true;saveItem(it);changed=true;
+    if(now-it.due>12*36e5)return;
+    toast('Reminder: '+it.title);notify(it);
+  });
+  if(changed&&!document.body.classList.contains('ov'))refresh();
+}
+
+/* ---------- routing ---------- */
+const MAIN=['home','calendar','notes','settings'],SHEETS=['add','edit','deleted'];
+function renderMain(n){({home:renderHome,calendar:renderCal,notes:renderNotes,settings:renderSettings}[n]||renderHome)();}
+function refresh(){const n=location.hash.slice(1).split('/')[0];renderMain(MAIN.includes(n)?n:state.main);}
+function closeSheet(){flushEdit();if(state.routed>1)history.back();else location.replace('#'+state.main);}
+function route(){
+  flushEdit();state.routed++;
+  const [name,arg]=(location.hash.slice(1)||'home').split('/');
+  const isMain=MAIN.includes(name),isSheet=SHEETS.includes(name);
+  if(!isMain&&!isSheet){location.replace('#home');return;}
+  if(isMain)state.main=name;
+  $$('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+state.main));
+  SHEETS.forEach(s=>$('#v-'+s).classList.toggle('on',name===s));
+  document.body.classList.toggle('ov',isSheet);
+  $$('#nav a[data-r]').forEach(a=>a.classList.toggle('on',a.dataset.r===state.main));
+  if(isMain){window.scrollTo(0,0);renderMain(name);}
+  else{renderMain(state.main);if(name==='add')openAdd();else if(name==='edit')renderEdit(arg);else renderDeleted();$('#v-'+name).scrollTop=0;}
+}
+
+/* ---------- events ---------- */
+document.addEventListener('click',e=>{
+  const el=e.target.closest('[data-act]');if(!el)return;
+  const a=el.dataset.act,id=el.dataset.id,v=el.dataset.v,k=el.dataset.k;
+  const it=id?state.items.find(x=>x.id===id):null;
+  switch(a){
+    case 'open':location.hash='#edit/'+id;break;
+    case 'toggle':if(it){it.done=!it.done;it.updatedAt=Date.now();if(!it.done&&it.due>Date.now())it.notified=false;saveItem(it);refresh();}break;
+    case 'capmode':state.cap.mode=v;state.cap.manual=true;updateCap();break;
+    case 'capsave':capSave();break;
+    case 'mic':voice(el.dataset.target,el,el.dataset.append);break;
+    case 'close':closeSheet();break;
+    case 'addtype':state.add.typeManual=true;setAddType(v);break;
+    case 'chip':state.add.due=quickTime(v);state.add.dueManual=true;if(state.add.type!=='reminder'){state.add.typeManual=true;setAddType('reminder');}syncWhen();saveDraft();break;
+    case 'addsave':saveAdd();break;
+    case 'pickday':state.calSel=k;renderCal();break;
+    case 'calprev':{const c=state.calMonth;state.calMonth=c.m===0?{y:c.y-1,m:11}:{y:c.y,m:c.m-1};renderCal();break;}
+    case 'calnext':{const c=state.calMonth;state.calMonth=c.m===11?{y:c.y+1,m:0}:{y:c.y,m:c.m+1};renderCal();break;}
+    case 'caltoday':{const d=new Date();state.calMonth={y:d.getFullYear(),m:d.getMonth()};state.calSel=key(Date.now());renderCal();break;}
+    case 'addfor':{const day=keyToTs(k);let due=null;
+      if(v==='reminder'){const d=new Date(day);d.setHours(9,0,0,0);due=d.getTime();if(due<=Date.now())due=quickTime('later');}
+      state.add=null;state.addPrefill={type:v,typeManual:true,due:due,dueManual:!!due};location.hash='#add';break;}
+    case 'gocal':{const d=keyToTs(k);state.calMonth={y:new Date(d).getFullYear(),m:new Date(d).getMonth()};state.calSel=k;location.hash='#calendar';break;}
+    case 'nfilter':state.notes.filter=v;state.notes.q='';renderNotes();break;
+    case 'godel':location.hash='#deleted';break;
+    case 'theme':setSet('theme',v);applyTheme();renderSettings();break;
+    case 'accent':setSet('accent',+v);applyTheme();renderSettings();break;
+    case 'instcheck':runInstallCheck();break;
+    case 'notif':if('Notification' in window)Notification.requestPermission().then(()=>renderSettings());break;
+    case 'install':if(state.deferred){state.deferred.prompt();state.deferred.userChoice.finally(()=>{state.deferred=null;renderSettings();});}break;
+    case 'epin':{const t=state.items.find(x=>x.id===state.editId);if(t){commitEdit();t.pinned=!t.pinned;saveItem(t);renderEdit(t.id);toast(t.pinned?'Pinned':'Unpinned');}break;}
+    case 'earch':{const t=state.items.find(x=>x.id===state.editId);if(t){commitEdit();t.archived=!t.archived;t.updatedAt=Date.now();saveItem(t);closeSheet();toast(t.archived?'Archived · stays on its date in Calendar':'Moved back to Notes');}break;}
+    case 'edel':{const t=state.items.find(x=>x.id===state.editId);if(t){commitEdit();t.deletedAt=Date.now();saveItem(t);closeSheet();toast('Moved to Recently deleted',{label:'Undo',fn:()=>{t.deletedAt=null;saveItem(t);refresh();}});}break;}
+    case 'edone':{const t=state.items.find(x=>x.id===state.editId);if(t){commitEdit();t.done=!t.done;if(!t.done&&t.due>Date.now())t.notified=false;saveItem(t);renderEdit(t.id);}break;}
+    case 'restore':if(it){it.deletedAt=null;saveItem(it);renderDeleted();toast('Restored');}break;
+    case 'purge':if(it)askConfirm('Delete this forever?','Delete',()=>{removeItem(id);renderDeleted();});break;
+    case 'emptyall':askConfirm('Delete everything in Recently deleted forever?','Empty all',()=>{state.items.filter(i=>i.deletedAt).forEach(i=>removeItem(i.id));renderDeleted();toast('Recently deleted is now empty');});break;
+    case 'clrdone':case 'clrall':{
+      const ds=live().filter(i=>i.type==='reminder'&&(a==='clrall'||i.done));
+      if(!ds.length){toast(a==='clrall'?'No reminders to clear':'No completed reminders');break;}
+      askConfirm((a==='clrall'?'Clear all ':'Clear ')+ds.length+(a==='clrall'?' reminder':' completed reminder')+(ds.length>1?'s':'')+'? They move to Recently deleted for 30 days.','Clear',async()=>{
+        const t=Date.now();
+        ds.forEach(i=>{i.deletedAt=t;i.updatedAt=t;});
+        try{await Promise.all(ds.map(i=>saveItem(i)));}catch(e){}
+        refresh();
+        toast('Cleared '+ds.length,{label:'Undo',fn:async()=>{ds.forEach(i=>{i.deletedAt=null;});try{await Promise.all(ds.map(i=>saveItem(i)));}catch(e){}refresh();}});
+      });break;}
+  }
+});
+document.addEventListener('keydown',e=>{
+  if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('article.nt')){e.preventDefault();e.target.click();}
+  if(e.key==='Enter'&&e.target.id==='cap'){e.preventDefault();capSave();}
+});
+document.addEventListener('input',e=>{
+  const t=e.target,id=t.id;
+  if(id==='cap'){state.cap.text=t.value;updateCap();}
+  else if(id==='n-q'){state.notes.q=t.value;$('#n-list').innerHTML=noteListHTML();}
+  else if(id==='s-name'){setSet('name',t.value);}
+  else if(id==='a-title'||id==='a-body'||id==='a-cat'||id==='a-due'){
+    const a=state.add;if(!a)return;
+    if(id==='a-title'){
+      a.title=t.value;const w=parseWhen(t.value);const hint=$('#a-hint');
+      if(w){if(!a.dueManual){a.due=w;}if(a.type==='note'&&!a.typeManual)setAddType('reminder');if(hint)hint.textContent='Time detected: '+whenLabel(w);syncWhen();}
+      else if(hint)hint.textContent='';
+    }
+    else if(id==='a-body')a.body=t.value;
+    else if(id==='a-cat')a.category=t.value;
+    else{const d=new Date(t.value).getTime();if(!isNaN(d)){a.due=d;a.dueManual=true;if(a.type!=='reminder'){a.typeManual=true;setAddType('reminder');}syncWhen();}}
+    saveDraft();
+  }
+  else if(id==='e-title'||id==='e-body'||id==='e-cat'||id==='e-due')scheduleEdit();
+});
+document.addEventListener('change',e=>{
+  if(e.target.id==='n-sort'){setSet('sort',e.target.value);$('#n-list').innerHTML=noteListHTML();}
+  if(e.target.id==='e-due')scheduleEdit();
+});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();state.deferred=e;if(state.main==='settings'&&!document.body.classList.contains('ov'))renderSettings();});
+addEventListener('appinstalled',()=>{state.deferred=null;});
+addEventListener('pagehide',flushEdit);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)flushEdit();else{checkDue();if(!document.body.classList.contains('ov'))refresh();}});
+
+/* ---------- start ---------- */
+(async function init(){
+  $('#n-home').innerHTML=ic('home')+'Home';
+  $('#n-calendar').innerHTML=ic('cal')+'Calendar';
+  $('#n-add').innerHTML=ic('plus',26,2.4);
+  $('#n-notes').innerHTML=ic('notes')+'Notes';
+  $('#n-settings').innerHTML=ic('gear')+'Settings';
+  await load();
+  purge();
+  applyTheme();
+  addEventListener('hashchange',route);
+  route();
+  setInterval(checkDue,15000);checkDue();
+  if(!state.dbOk)toast('Storage isn’t available in this browser mode, so notes may not be kept.');
+  if(navigator.storage&&navigator.storage.persist){
+    navigator.storage.persisted().then(p=>p?p:navigator.storage.persist()).then(p=>{state.persisted=p;}).catch(()=>{});
+  }
+})();
+})();
+</script>
+</body>
+</html>
